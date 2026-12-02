@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS Clientes (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nome TEXT NOT NULL,
+    Telefone TEXT,
+    Observacao TEXT
+);
+CREATE TABLE IF NOT EXISTS Barbeiros (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Nome TEXT NOT NULL,
+    Especialidade TEXT,
+    Telefone TEXT
+);
+CREATE TABLE IF NOT EXISTS Servicos (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    NomeServico TEXT NOT NULL,
+    Preco REAL NOT NULL,
+    DuracaoMinutos INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS Agendamentos (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ClienteId INTEGER NOT NULL,
+    BarbeiroId INTEGER NOT NULL,
+    ServicoId INTEGER NOT NULL,
+    DataHora TEXT NOT NULL,
+    FOREIGN KEY (ClienteId) REFERENCES Clientes(Id),
+    FOREIGN KEY (BarbeiroId) REFERENCES Barbeiros(Id),
+    FOREIGN KEY (ServicoId) REFERENCES Servicos(Id)
+);
